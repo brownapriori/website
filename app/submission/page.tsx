@@ -1,12 +1,20 @@
-import type {Metadata} from 'next';
+import type { Metadata } from 'next';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 
 export const revalidate = 3600;
 import TableOfContents from '../components/TableOfContents';
-import {absoluteUrl, createBreadcrumbJsonLd, createPageMetadata, JsonLd} from '../seo';
-import {client} from '@/sanity/lib/client';
-import {submissionsQuery, type SubmissionsSettings} from '@/sanity/queries/settings';
+import {
+	absoluteUrl,
+	createBreadcrumbJsonLd,
+	createPageMetadata,
+	JsonLd,
+} from '../seo';
+import { client } from '@/sanity/lib/client';
+import {
+	submissionsQuery,
+	type SubmissionsSettings,
+} from '@/sanity/queries/settings';
 
 export const metadata: Metadata = createPageMetadata({
 	title: 'Submission',
@@ -98,12 +106,14 @@ const faqJsonLd = {
 };
 
 const breadcrumbJsonLd = createBreadcrumbJsonLd([
-	{name: 'Home', url: absoluteUrl('/')},
-	{name: 'Submission', url: absoluteUrl('/submission')},
+	{ name: 'Home', url: absoluteUrl('/') },
+	{ name: 'Submission', url: absoluteUrl('/submission') },
 ]);
 
 export default async function SubmissionsPage() {
-	const submissions = await client.fetch<SubmissionsSettings | null>(submissionsQuery);
+	const submissions = await client.fetch<SubmissionsSettings | null>(
+		submissionsQuery,
+	);
 	const isOpen = submissions?.open === 'yes';
 	return (
 		<div className="min-h-screen w-full flex flex-col items-center">
@@ -130,13 +140,13 @@ export default async function SubmissionsPage() {
 					<div className="order-2 lg:order-1 flex flex-col gap-6">
 						<Section id="journal-articles" title="Journal Articles">
 							<p>
-								<em>A Priori</em>, Brown University&apos;s undergraduate
-								journal of philosophy, is an annual review of
-								the best essays from all branches of philosophy
-								written by undergraduates. Our journal publishes
-								one volume per academic year, fielding
-								submissions from undergraduates around the
-								world.
+								<em>A Priori</em>, Brown University&apos;s
+								undergraduate journal of philosophy, is an
+								annual review of the best essays from all
+								branches of philosophy written by
+								undergraduates. Our journal publishes one volume
+								per academic year, fielding submissions from
+								undergraduates around the world.
 							</p>
 							<p className="mt-4">
 								We seek to publish exceptional articles in the
@@ -208,12 +218,11 @@ export default async function SubmissionsPage() {
 							isSubsection
 						>
 							<p>
-								The use of generative AI in submissions is
-								grounds for rejection. If we find it to be
-								excessive or have questions about the
-								originality of your work, we will reach out to
-								clarify, or (in extreme cases) your submission
-								may be rejected.
+								The Editorial Board may reject submissions that
+								use generative AI or raise concerns about
+								originality. We request that all ideas and
+								arguments presented in submissions be the
+								original work of the authors.
 							</p>
 						</Section>
 
@@ -266,14 +275,31 @@ export default async function SubmissionsPage() {
 							{isOpen ? (
 								<>
 									<p>
-										Submissions for{submissions?.volumeNumber ? <> <strong>Volume {submissions.volumeNumber}</strong></> : ' our yearly volume'} are <strong>currently open!</strong>
+										Submissions for
+										{submissions?.volumeNumber ? (
+											<>
+												{' '}
+												<strong>
+													Volume{' '}
+													{submissions.volumeNumber}
+												</strong>
+											</>
+										) : (
+											' our yearly volume'
+										)}{' '}
+										are <strong>currently open!</strong>
 									</p>
 									{submissions?.deadline && (
 										<p className="mt-4">
 											The deadline to submit is{' '}
-											<strong>{formatDeadline(submissions.deadline)}</strong>.{' '}
-											Please ensure you meet the eligibility and
-											submission requirements prior to submission.
+											<strong>
+												{formatDeadline(
+													submissions.deadline,
+												)}
+											</strong>
+											. Please ensure you meet the
+											eligibility and submission
+											requirements prior to submission.
 										</p>
 									)}
 									<p className="mt-4">
@@ -319,8 +345,8 @@ export default async function SubmissionsPage() {
 									</p>
 									{submissions?.nextOpenDate && (
 										<p className="mt-4">
-											We anticipate submissions to re-open in{' '}
-											{submissions.nextOpenDate}.
+											We anticipate submissions to re-open
+											in {submissions.nextOpenDate}.
 										</p>
 									)}
 									<p className="mt-4">
