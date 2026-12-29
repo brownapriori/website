@@ -6,7 +6,14 @@ export const articleBySlugQuery = groq`*[_type == "journalArticle" && slug.curre
   title,
   authors,
   abstract,
-  content,
+  content[] {
+    ...,
+    _type == "figure" => {
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height
+    }
+  },
   "slug": slug.current,
   pageRange,
   "pdfUrl": pdf.asset->url,
@@ -47,13 +54,24 @@ export type PortableTextBlock = {
   markDefs?: PortableTextMarkDef[]
 }
 
+export type ArticleFigure = {
+  _type: 'figure'
+  url: string
+  width: number
+  height: number
+  alt: string
+  caption?: PortableTextBlock[]
+}
+
+export type ArticleContentItem = PortableTextBlock | ArticleFigure
+
 export type ArticleDetail = {
   _id: string
   _updatedAt: string
   title: string
   authors: string[]
   abstract: string
-  content: PortableTextBlock[]
+  content: ArticleContentItem[]
   slug: string
   pageRange: {start: number; end: number} | null
   pdfUrl: string | null
@@ -103,7 +121,11 @@ export function buildCitationHtml(article: ArticleDetail): string {
   return `${authors}. &ldquo;${article.title}.&rdquo; <em>A Priori</em>${vol}${pages}.`
 }
 
-export function extractFootnotes(content: PortableTextBlock[]): {
+function isFigure(item: ArticleContentItem): item is ArticleFigure {
+  return item._type === 'figure'
+}
+
+export function extractFootnotes(content: ArticleContentItem[]): {
   footnotes: ExtractedFootnote[]
   footnoteMarkMap: Record<string, string>
 } {
@@ -111,7 +133,9 @@ export function extractFootnotes(content: PortableTextBlock[]): {
   const footnoteMarkMap: Record<string, string> = {}
   const seen = new Set<string>()
 
-  for (const block of content) {
+  const blocks = content.flatMap(item => (isFigure(item) ? (item.caption ?? []) : [item]))
+
+  for (const block of blocks) {
     if (block._type !== 'block') continue
     const markDefsMap = new Map<string, PortableTextMarkDef>(
       (block.markDefs ?? []).map(md => [md._key, md]),
@@ -150,11 +174,12 @@ export function describeHeading(
 }
 
 export function extractHeadings(
-  content: PortableTextBlock[],
+  content: ArticleContentItem[],
 ): Array<{id: string; text: string; style: 'h2' | 'h3'}> {
   return content
     .filter(
       (block): block is PortableTextBlock & {style: 'h2' | 'h3'} =>
+        !isFigure(block) &&
         block._type === 'block' &&
         (block.style === 'h2' || block.style === 'h3'),
     )

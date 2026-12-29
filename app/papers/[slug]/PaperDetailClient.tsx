@@ -9,6 +9,7 @@ import SuggestedCitation from '../../components/SuggestedCitation';
 import {
 	describeHeading,
 	type ArticleDetail,
+	type ArticleFigure,
 	type ArticleVolume,
 	type ExtractedFootnote,
 	type PortableTextBlock,
@@ -157,6 +158,44 @@ export default function PaperDetailClient({
 		},
 	};
 
+	const captionComponents = {
+		block: {
+			normal: ({children}: {children?: React.ReactNode}) => <p>{children}</p>,
+		},
+		marks: ptComponents.marks,
+	};
+
+	const articleComponents = {
+		...ptComponents,
+		types: {
+			figure: ({value}: {value: ArticleFigure}) => (
+				<figure className="flex flex-col items-center gap-2">
+					{/* eslint-disable-next-line @next/next/no-img-element */}
+					<img
+						src={value.url}
+						alt={value.alt}
+						width={value.width}
+						height={value.height}
+						loading="lazy"
+						className="max-w-full max-h-[560px] w-auto h-auto"
+					/>
+					{value.caption && (
+						<figcaption
+							className="text-center text-[14px] text-[var(--color-text-secondary)] leading-6"
+							style={{fontFamily: 'var(--font-source-serif-pro)'}}
+						>
+							<PortableText
+								value={value.caption}
+								// eslint-disable-next-line @typescript-eslint/no-explicit-any
+								components={captionComponents as any}
+							/>
+						</figcaption>
+					)}
+				</figure>
+			),
+		},
+	};
+
 	const simpleComponents = {
 		block: {
 			normal: ({children}: {children?: React.ReactNode}) => (
@@ -285,7 +324,7 @@ export default function PaperDetailClient({
 						</div>
 					)}
 
-					<div className="order-4 lg:order-3 flex flex-col gap-6">
+					<div className="order-4 lg:order-3 min-w-0 flex flex-col gap-6 wrap-anywhere">
 						<Section id="abstract" title="Abstract">
 							<p>{article.abstract}</p>
 						</Section>
@@ -297,7 +336,7 @@ export default function PaperDetailClient({
 									<PortableText
 										value={article.content}
 										// eslint-disable-next-line @typescript-eslint/no-explicit-any
-										components={ptComponents as any}
+										components={articleComponents as any}
 									/>
 								</div>
 							</>
@@ -356,7 +395,7 @@ function FootnoteCard({
 	components: unknown;
 }) {
 	return (
-		<aside className="fixed bottom-4 left-4 right-4 z-50 max-h-[45vh] overflow-y-auto border border-[var(--color-tertiary)] bg-white p-4 sm:bottom-6 sm:left-auto sm:right-6 sm:w-[360px] sm:p-6">
+		<aside className="fixed bottom-4 left-4 right-4 z-50 max-h-[45vh] overflow-y-auto wrap-anywhere border border-[var(--color-tertiary)] bg-white p-4 sm:bottom-6 sm:left-auto sm:right-6 sm:w-[360px] sm:p-6">
 			<div className="flex items-center justify-between gap-3">
 				<h2
 					className="text-[16px] font-semibold text-[var(--color-accent)]"
