@@ -17,6 +17,12 @@ function truncate(text: string, maxChars: number): string {
 	return cut.slice(0, lastSpace > 0 ? lastSpace : maxChars).trimEnd() + '…';
 }
 
+function sanityImageUrl(url: string, width: number): string {
+	return `${url}?w=${width}&fit=max&auto=format`;
+}
+
+const coverImageWidths = [640, 960, 1280, 1920];
+
 export default async function Home() {
 	const settings: SiteSettings | null = await client.fetch(settingsQuery);
 
@@ -49,7 +55,7 @@ export default async function Home() {
 				volumeNumber={submissionsVolumeNumber}
 			/>
 
-			<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 pt-2 pb-8">
+			<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 py-8">
 				{featuredArticles.length > 0 ? (
 					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 						<FeaturedArticleSection article={featuredArticles[0]} />
@@ -86,7 +92,7 @@ function FeaturedArticleSection({ article }: { article: FeaturedArticle }) {
 		<Link href={`/papers/${article.slug}`} className="group col-span-1 sm:col-span-2 lg:col-span-4 flex flex-col lg:flex-row gap-4 pb-8 border-b border-[var(--color-tertiary)]">
 			<div className="flex-1 flex flex-col gap-2">
 				<h2
-					className="text-[24px] font-semibold text-black group-hover:text-[var(--color-text-secondary)] transition-colors"
+					className="text-[24px] leading-tight font-semibold text-black group-hover:text-[var(--color-text-secondary)] transition-colors"
 					style={{ fontFamily: 'var(--font-source-serif-pro)' }}
 				>
 					{article.title}
@@ -108,7 +114,12 @@ function FeaturedArticleSection({ article }: { article: FeaturedArticle }) {
 				<div className="w-full lg:w-[532px] shrink-0 flex flex-col gap-1">
 					<div className="aspect-video w-full bg-gray-200">
 						<img
-							src={article.coverImageUrl}
+							src={sanityImageUrl(article.coverImageUrl, 1280)}
+							srcSet={coverImageWidths
+								.map(width => `${sanityImageUrl(article.coverImageUrl!, width)} ${width}w`)
+								.join(', ')}
+							sizes="(min-width: 1024px) 532px, 100vw"
+							fetchPriority="high"
 							alt={article.title}
 							className="w-full h-full object-cover"
 						/>
@@ -139,14 +150,14 @@ function ArticleCard({
 	return (
 		<Link
 			href={`/papers/${article.slug}`}
-			className={`group flex flex-col gap-1 ${
+			className={`group flex flex-col gap-2 ${
 				mobileDivider
-					? 'border-b border-[var(--color-tertiary)] pb-6 sm:border-b-0 sm:pb-0'
+					? 'border-b border-[var(--color-tertiary)] pb-8 sm:border-b-0 sm:pb-0'
 					: ''
 			}`}
 		>
 			<h3
-				className="text-[20px] font-semibold text-black group-hover:text-[var(--color-text-secondary)] transition-colors"
+				className="text-[20px] leading-tight font-semibold text-black group-hover:text-[var(--color-text-secondary)] transition-colors"
 				style={{ fontFamily: 'var(--font-source-serif-pro)' }}
 			>
 				{article.title}

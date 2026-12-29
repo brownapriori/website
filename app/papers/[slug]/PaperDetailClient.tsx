@@ -198,10 +198,10 @@ export default function PaperDetailClient({
 						</>
 					) : (
 						<NextLink
-							href="/papers"
+							href="/volumes"
 							className="hover:text-black transition-colors"
 						>
-							Papers
+							Volumes
 						</NextLink>
 					)}
 				</div>

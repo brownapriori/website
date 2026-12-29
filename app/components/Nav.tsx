@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 
 // Image assets from public/images directory
@@ -16,7 +16,6 @@ interface NavProps {
 
 const navLinks = [
 	{ href: '/volumes', label: 'VOLUMES' },
-	// { href: '/papers', label: 'PAPERS' },
 	{ href: '/about', label: 'ABOUT' },
 	{ href: '/staff', label: 'STAFF' },
 	{ href: '/submission', label: 'SUBMISSION' },
@@ -57,17 +56,22 @@ function MobileBrand() {
 }
 
 function MobileMenu({ id, open, onClose }: { id: string; open: boolean; onClose: () => void }) {
+	const dialogRef = useRef<HTMLDialogElement>(null);
+
+	// showModal keeps focus inside the menu and returns it to the opener on close.
+	useEffect(() => {
+		const dialog = dialogRef.current!;
+		if (open) dialog.showModal();
+		else dialog.close();
+	}, [open]);
+
 	return (
-		<div
+		<dialog
+			ref={dialogRef}
 			id={id}
-			role="dialog"
-			aria-modal="true"
-			aria-hidden={!open}
 			aria-label="Navigation menu"
-			inert={!open}
-			className={`fixed inset-0 z-[60] flex flex-col bg-white transition-transform duration-300 ease-out md:hidden ${
-				open ? 'translate-x-0' : 'pointer-events-none -translate-x-full'
-			}`}
+			onClose={onClose}
+			className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none -translate-x-full flex-col bg-white transition-[translate,display,overlay] transition-discrete duration-300 ease-out backdrop:bg-transparent open:flex open:translate-x-0 starting:open:-translate-x-full motion-reduce:transition-none md:hidden"
 		>
 			<div className="flex h-14 shrink-0 items-center px-3">
 				<button
@@ -115,7 +119,7 @@ function MobileMenu({ id, open, onClose }: { id: string; open: boolean; onClose:
 					Philosophy
 				</a>
 			</div>
-		</div>
+		</dialog>
 	);
 }
 
@@ -134,6 +138,7 @@ function MobileHeader({
 				type="button"
 				onClick={onToggle}
 				aria-label="Open navigation menu"
+				aria-haspopup="dialog"
 				aria-expanded={menuOpen}
 				aria-controls={menuId}
 				className="flex h-10 w-10 items-center justify-center text-[var(--color-text-secondary)] hover:text-black"
@@ -162,7 +167,6 @@ export default function Nav({
 		const handleScroll = () => {
 			const headerHeight = window.innerWidth < 768 ? 56 : 132;
 			setIsScrolled(window.scrollY > headerHeight);
-			setIsMenuOpen(false);
 		};
 
 		handleScroll();
@@ -178,15 +182,14 @@ export default function Nav({
 		if (!isMenuOpen) return;
 
 		const previousOverflow = document.body.style.overflow;
-		const handleKeyDown = (event: KeyboardEvent) => {
-			if (event.key === 'Escape') setIsMenuOpen(false);
-		};
+		const desktop = window.matchMedia('(min-width: 768px)');
+		const closeMenu = () => setIsMenuOpen(false);
 
 		document.body.style.overflow = 'hidden';
-		window.addEventListener('keydown', handleKeyDown);
+		desktop.addEventListener('change', closeMenu);
 		return () => {
 			document.body.style.overflow = previousOverflow;
-			window.removeEventListener('keydown', handleKeyDown);
+			desktop.removeEventListener('change', closeMenu);
 		};
 	}, [isMenuOpen]);
 
@@ -194,6 +197,7 @@ export default function Nav({
 		<>
 			{/* Main Header - Hidden when scrolled */}
 			<nav
+				inert={isScrolled}
 				className={`relative bg-white w-full max-w-[1280px] flex flex-col transition-all duration-300 ${
 					isScrolled
 						? '-translate-y-4 opacity-0 pointer-events-none'
@@ -287,6 +291,7 @@ export default function Nav({
 
 			{/* Compact Scrolled Header - Fixed position, always outside document flow */}
 			<nav
+				inert={!isScrolled}
 				className={`bg-white w-full shadow-[0px_0px_8px_0px_rgba(0,0,0,0.25)] fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
 					isScrolled
 						? 'translate-y-0 opacity-100'

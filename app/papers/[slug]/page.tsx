@@ -155,7 +155,7 @@ export default async function PaperDetailPage({
 
 	const breadcrumbJsonLd = createBreadcrumbJsonLd([
 		{name: 'Home', url: absoluteUrl('/')},
-		{name: 'Papers', url: absoluteUrl('/papers')},
+		{name: 'Volumes', url: absoluteUrl('/volumes')},
 		{name: article.title, url: absoluteUrl(`/papers/${article.slug}`)},
 	]);
 

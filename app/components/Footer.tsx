@@ -67,9 +67,6 @@ export default function Footer() {
 								<Link href="/volumes" className="hover:underline">
 									All Volumes
 								</Link>
-								<Link href="/papers" className="hover:underline">
-									Papers
-								</Link>
 						</div>
 					</div>
 					<div>
@@ -89,12 +86,6 @@ export default function Footer() {
 						>
 							<a href="/submission" className="hover:underline">
 								Submit to Annual Volume
-							</a>
-							<a
-								href="/submission#digital"
-								className="hover:underline"
-							>
-								Contribute Digital Paper
 							</a>
 							<a
 								href="/submission#process"

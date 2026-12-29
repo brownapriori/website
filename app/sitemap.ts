@@ -10,7 +10,6 @@ import {absoluteUrl} from './seo';
 const staticRoutes = [
 	'/',
 	'/about',
-	'/papers',
 	'/volumes',
 	'/staff',
 	'/submission',

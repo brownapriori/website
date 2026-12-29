@@ -145,11 +145,12 @@ export default async function SubmissionsPage() {
 								annual review of the best essays from all
 								branches of philosophy written by
 								undergraduates. Our journal publishes one volume
-								per academic year, fielding submissions from
-								undergraduates around the world.
+								per academic year. We receive submissions from
+								students around the world, and selection is
+								highly competitive.
 							</p>
 							<p className="mt-4">
-								We seek to publish exceptional articles in the
+								We aim to publish exceptional articles in the
 								philosophical discipline at large. The journal
 								especially encourages submissions addressing
 								topics on the margins of traditional analytical
@@ -163,9 +164,9 @@ export default async function SubmissionsPage() {
 
 						<Section id="process" title="Process" isSubsection>
 							<p>
-								Submissions are open in the fall semester of
-								every academic year. The deadline to submit is
-								roughly during the winter. We encourage all
+								Submissions open in the fall semester of every
+								academic year. The deadline to submit is roughly
+								during the winter, and we encourage all
 								potential authors who are interested in
 								publishing under our yearly volume to plan
 								ahead.
@@ -176,8 +177,8 @@ export default async function SubmissionsPage() {
 								submissions close.
 							</p>
 							<p className="mt-4">
-								The Editorial Board of <em>A Priori</em> applies
-								a double-blind review process for its screening
+								Works submitted to <em>A Priori</em> undergo
+								double-blind review during the screening
 								process. Successful articles will go through a
 								developmental edit phase, where our editors will
 								work in conjunction with authors to further
