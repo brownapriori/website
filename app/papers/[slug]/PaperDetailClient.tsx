@@ -6,10 +6,12 @@ import {FileText, Link as LinkIcon, X} from 'lucide-react';
 import {PortableText} from 'next-sanity';
 import TableOfContents from '../../components/TableOfContents';
 import SuggestedCitation from '../../components/SuggestedCitation';
-import type {
-	ArticleDetail,
-	ExtractedFootnote,
-	ArticleVolume,
+import {
+	describeHeading,
+	type ArticleDetail,
+	type ArticleVolume,
+	type ExtractedFootnote,
+	type PortableTextBlock,
 } from '@/sanity/queries/article';
 
 type TocItem = {href: string; label: string};
@@ -73,9 +75,8 @@ export default function PaperDetailClient({
 					{children}
 				</blockquote>
 			),
-			h2: ({children, value}: {children?: React.ReactNode; value: {children?: Array<{text?: string}>}}) => {
-				const text = (value.children ?? []).map(c => c.text ?? '').join('');
-				const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/, '');
+			h2: ({children, value}: {children?: React.ReactNode; value: PortableTextBlock}) => {
+				const {id} = describeHeading(value);
 				return (
 					<h2
 						id={id}
@@ -86,9 +87,8 @@ export default function PaperDetailClient({
 					</h2>
 				);
 			},
-			h3: ({children, value}: {children?: React.ReactNode; value: {children?: Array<{text?: string}>}}) => {
-				const text = (value.children ?? []).map(c => c.text ?? '').join('');
-				const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/, '');
+			h3: ({children, value}: {children?: React.ReactNode; value: PortableTextBlock}) => {
+				const {id} = describeHeading(value);
 				return (
 					<h3
 						id={id}

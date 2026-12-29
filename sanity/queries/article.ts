@@ -136,6 +136,19 @@ export function extractFootnotes(content: PortableTextBlock[]): {
   return {footnotes, footnoteMarkMap}
 }
 
+// A footnote number inside a heading is not part of its title or anchor.
+export function describeHeading(
+  block: Pick<PortableTextBlock, 'children' | 'markDefs'>,
+): {id: string; text: string} {
+  const markKeys = new Set((block.markDefs ?? []).map(md => md._key))
+  const text = (block.children ?? [])
+    .filter(child => !child.marks?.some(mark => markKeys.has(mark)))
+    .map(child => child.text ?? '')
+    .join('')
+  const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/, '')
+  return {id, text}
+}
+
 export function extractHeadings(
   content: PortableTextBlock[],
 ): Array<{id: string; text: string; style: 'h2' | 'h3'}> {
@@ -145,11 +158,8 @@ export function extractHeadings(
         block._type === 'block' &&
         (block.style === 'h2' || block.style === 'h3'),
     )
-    .map(block => {
-      const text = (block.children ?? [])
-        .map(c => c.text ?? '')
-        .join('')
-      const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/, '')
-      return {id, text, style: block.style as 'h2' | 'h3'}
-    })
+    .map(block => ({
+      ...describeHeading(block),
+      style: block.style as 'h2' | 'h3',
+    }))
 }
