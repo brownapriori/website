@@ -59,6 +59,7 @@ export async function generateMetadata({
 	if (article.volume) {
 		citationMeta['citation_volume'] = String(article.volume.number);
 		citationMeta['citation_date'] = String(article.volume.year);
+		citationMeta['citation_publication_date'] = String(article.volume.year);
 	}
 	if (article.pageRange) {
 		citationMeta['citation_firstpage'] = String(article.pageRange.start);
