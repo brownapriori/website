@@ -330,7 +330,7 @@ function TableOfContentsView({articles}: {articles: VolumeArticle[]}) {
 										</RowButton>
 									)}
 									{article.pdfUrl && (
-										<RowButtonLink href={article.slug ? `/papers/${article.slug}/pdf` : article.pdfUrl!} newTab>
+										<RowButtonLink href={article.slug ? `/papers/${article.slug}.pdf` : article.pdfUrl!} newTab>
 											<span className="inline-flex items-center gap-1.5">
 												<FileText
 													size={16}
