@@ -132,7 +132,7 @@ export default function PaperDetailClient({
 							}
 						}}
 						className="cursor-pointer hover:underline"
-						aria-label="Show note"
+						aria-label={`Show note ${footnotes.find(fn => fn.id === value?._key)?.superscript}`}
 					>
 						{children}
 					</button>
@@ -247,8 +247,11 @@ export default function PaperDetailClient({
 											COPY LINK
 										</span>
 									</HeaderButton>
-									{linkCopied ? (
-										<div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-10">
+									<div
+										role="status"
+										className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-10"
+									>
+										{linkCopied ? (
 											<div
 												className="relative bg-white border border-[var(--color-tertiary)] text-black text-[12px] px-2 py-1"
 												style={{fontFamily: 'var(--font-poppins)'}}
@@ -256,8 +259,8 @@ export default function PaperDetailClient({
 												Copied!
 												<span className="absolute left-1/2 -translate-x-1/2 -top-[5px] h-2 w-2 rotate-45 bg-white border-l border-t border-[var(--color-tertiary)]"></span>
 											</div>
-										</div>
-									) : null}
+										) : null}
+									</div>
 								</div>
 							</div>
 						</div>

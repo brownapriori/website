@@ -15,6 +15,11 @@ function ordinal(n: number): string {
 
 type Tab = 'toc' | 'pdf';
 
+const tabs: {id: Tab; label: string}[] = [
+	{id: 'toc', label: 'TABLE OF CONTENTS'},
+	{id: 'pdf', label: 'PDF'},
+];
+
 type VolumeNavigation = {
 	previousNumber: number | null;
 	nextNumber: number | null;
@@ -33,6 +38,13 @@ export default function LatestVolumeClient({
 
 	const citationPlainText = `A Priori. Vol. ${volume.number}. Providence, RI: Department of Philosophy, Brown University, ${volume.year}.`;
 	const citationHtmlText = `<em>A Priori</em>. Vol. ${volume.number}. Providence, RI: Department of Philosophy, Brown University, ${volume.year}.`;
+
+	const handleTabKeyDown = (event: React.KeyboardEvent) => {
+		if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+		const other: Tab = activeTab === 'toc' ? 'pdf' : 'toc';
+		setActiveTab(other);
+		document.getElementById(`tab-${other}`)!.focus();
+	};
 
 	const handleCopyLink = async () => {
 		const copied = await copyToClipboard({plainText: window.location.href});
@@ -134,8 +146,11 @@ export default function LatestVolumeClient({
 											COPY LINK
 										</span>
 									</SmallButton>
-									{linkCopied ? (
-										<div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-10">
+									<div
+										role="status"
+										className="absolute left-1/2 -translate-x-1/2 top-full mt-2 z-10"
+									>
+										{linkCopied ? (
 											<div
 												className="relative bg-white border border-[var(--color-tertiary)] text-black text-[12px] px-2 py-1"
 												style={{
@@ -146,8 +161,8 @@ export default function LatestVolumeClient({
 												Copied!
 												<span className="absolute left-1/2 -translate-x-1/2 -top-[5px] h-2 w-2 rotate-45 bg-white border-l border-t border-[var(--color-tertiary)]"></span>
 											</div>
-										</div>
-									) : null}
+										) : null}
+									</div>
 								</div>
 							</div>
 							{navigation.previousNumber || navigation.nextNumber ? (
@@ -185,37 +200,43 @@ export default function LatestVolumeClient({
 
 					<div className="relative">
 						<div className="absolute left-0 right-0 bottom-0 z-0 h-px bg-[var(--color-tertiary)]"></div>
-						<div className="relative z-10 flex h-[34px] w-full max-w-[300px] items-center">
-							<button
-								type="button"
-								onClick={() => setActiveTab('toc')}
-								className={`px-3 py-2 text-[12px] font-semibold ${
-									activeTab === 'toc'
-										? 'bg-white shadow-[inset_1px_0_0_0_var(--color-tertiary),inset_-1px_0_0_0_var(--color-tertiary),inset_0_1px_0_0_var(--color-tertiary)]'
-										: 'bg-[var(--color-bg-secondary)] shadow-[inset_0_-1px_0_0_var(--color-tertiary)]'
-								}`}
-								style={{fontFamily: 'var(--font-poppins)'}}
-							>
-								TABLE OF CONTENTS
-							</button>
-							<button
-								type="button"
-								onClick={() => setActiveTab('pdf')}
-								className={`px-3 py-2 text-[12px] font-semibold ${
-									activeTab === 'pdf'
-										? 'bg-white shadow-[inset_1px_0_0_0_var(--color-tertiary),inset_-1px_0_0_0_var(--color-tertiary),inset_0_1px_0_0_var(--color-tertiary)]'
-										: 'bg-[var(--color-bg-secondary)] shadow-[inset_0_-1px_0_0_var(--color-tertiary)]'
-								}`}
-								style={{fontFamily: 'var(--font-poppins)'}}
-							>
-								PDF
-							</button>
+						<div
+							role="tablist"
+							aria-label="Volume contents"
+							onKeyDown={handleTabKeyDown}
+							className="relative z-10 flex h-[34px] w-full max-w-[300px] items-center"
+						>
+							{tabs.map(tab => (
+								<button
+									key={tab.id}
+									type="button"
+									role="tab"
+									id={`tab-${tab.id}`}
+									aria-selected={activeTab === tab.id}
+									aria-controls="volume-panel"
+									tabIndex={activeTab === tab.id ? 0 : -1}
+									onClick={() => setActiveTab(tab.id)}
+									className={`px-3 py-2 text-[12px] font-semibold ${
+										activeTab === tab.id
+											? 'bg-white shadow-[inset_1px_0_0_0_var(--color-tertiary),inset_-1px_0_0_0_var(--color-tertiary),inset_0_1px_0_0_var(--color-tertiary)]'
+											: 'bg-[var(--color-bg-secondary)] shadow-[inset_0_-1px_0_0_var(--color-tertiary)]'
+									}`}
+									style={{fontFamily: 'var(--font-poppins)'}}
+								>
+									{tab.label}
+								</button>
+							))}
 						</div>
 					</div>
 				</div>
 			</div>
 
-			<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 pb-8">
+			<div
+				role="tabpanel"
+				id="volume-panel"
+				aria-labelledby={`tab-${activeTab}`}
+				className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 pb-8"
+			>
 				{activeTab === 'toc' ? (
 					<TableOfContentsView articles={volume.articles} />
 				) : (

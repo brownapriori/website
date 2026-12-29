@@ -34,78 +34,84 @@ export default async function VolumesPage() {
 		<div className="bg-white min-h-screen w-full flex flex-col items-center">
 			<Nav />
 
-			<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 py-4">
-				<h1
-					className="text-[32px] font-semibold text-black"
-					style={{fontFamily: 'var(--font-source-serif-pro)'}}
-				>
-					Volumes
-				</h1>
-			</div>
+			<main
+				id="main"
+				tabIndex={-1}
+				className="flex w-full scroll-mt-24 flex-col items-center outline-none"
+			>
+				<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 py-4">
+					<h1
+						className="text-[32px] font-semibold text-black"
+						style={{fontFamily: 'var(--font-source-serif-pro)'}}
+					>
+						Volumes
+					</h1>
+				</div>
 
-			{cta && (
-				<ReadVolumeCTA
-					volumeNumber={cta.volumeNumber}
-					title={cta.title}
-					contents={cta.contents}
-					coverImageUrl={cta.coverImageUrl}
-					coverImageAlt={cta.coverImageAlt}
-				/>
-			)}
+				{cta && (
+					<ReadVolumeCTA
+						volumeNumber={cta.volumeNumber}
+						title={cta.title}
+						contents={cta.contents}
+						coverImageUrl={cta.coverImageUrl}
+						coverImageAlt={cta.coverImageAlt}
+					/>
+				)}
 
-			<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 pb-8">
-				<div className="flex flex-col">
-					{volumes.map((volume, index) => (
-						<div key={volume._id}>
-							<Link
-								href={`/volumes/${volume.number}`}
-								className="grid grid-cols-1 md:grid-cols-[1fr_4fr] gap-1 md:gap-4 group"
-							>
-								<p
-									className="text-[16px] text-[var(--color-text-secondary)] leading-6"
-									style={{
-										fontFamily: 'var(--font-source-serif-pro)',
-									}}
+				<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 pb-8">
+					<div className="flex flex-col">
+						{volumes.map((volume, index) => (
+							<div key={volume._id}>
+								<Link
+									href={`/volumes/${volume.number}`}
+									className="grid grid-cols-1 md:grid-cols-[1fr_4fr] gap-1 md:gap-4 group"
 								>
-									{volume.year}
-								</p>
-								<div className="flex flex-col gap-1">
-									<h3
-										className="text-[24px] font-semibold text-black group-hover:text-[var(--color-text-secondary)] transition-colors"
+									<p
+										className="text-[16px] text-[var(--color-text-secondary)] leading-6"
 										style={{
-											fontFamily:
-												'var(--font-source-serif-pro)',
+											fontFamily: 'var(--font-source-serif-pro)',
 										}}
 									>
-										Volume {volume.number}
-									</h3>
-									<p
-										className="text-[16px] text-[var(--color-accent)] font-medium"
-										style={{fontFamily: 'var(--font-poppins)'}}
-									>
-										The {ordinal(volume.number)} Editorial Board
+										{volume.year}
 									</p>
-									{volume.eics && (
-										<p
-											className="text-[16px] text-[var(--color-text-secondary)] leading-6"
+									<div className="flex flex-col gap-1">
+										<h2
+											className="text-[24px] font-semibold text-black group-hover:text-[var(--color-text-secondary)] transition-colors"
 											style={{
 												fontFamily:
 													'var(--font-source-serif-pro)',
 											}}
 										>
-											{volume.eics},{' '}
-											<em>{volume.eics.includes(',') || volume.eics.includes(' and ') ? 'Editors-in-Chief' : 'Editor-in-Chief'}</em>
+											Volume {volume.number}
+										</h2>
+										<p
+											className="text-[16px] text-[var(--color-accent)] font-medium"
+											style={{fontFamily: 'var(--font-poppins)'}}
+										>
+											The {ordinal(volume.number)} Editorial Board
 										</p>
-									)}
-								</div>
-							</Link>
-							{index < volumes.length - 1 && (
-								<div className="h-px bg-[var(--color-tertiary)] my-6"></div>
-							)}
-						</div>
-					))}
+										{volume.eics && (
+											<p
+												className="text-[16px] text-[var(--color-text-secondary)] leading-6"
+												style={{
+													fontFamily:
+														'var(--font-source-serif-pro)',
+												}}
+											>
+												{volume.eics},{' '}
+												<em>{volume.eics.includes(',') || volume.eics.includes(' and ') ? 'Editors-in-Chief' : 'Editor-in-Chief'}</em>
+											</p>
+										)}
+									</div>
+								</Link>
+								{index < volumes.length - 1 && (
+									<div className="h-px bg-[var(--color-tertiary)] my-6"></div>
+								)}
+							</div>
+						))}
+					</div>
 				</div>
-			</div>
+			</main>
 
 			<Footer />
 		</div>

@@ -73,12 +73,12 @@ function MobileMenu({ id, open, onClose }: { id: string; open: boolean; onClose:
 			onClose={onClose}
 			className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none -translate-x-full flex-col bg-white transition-[translate,display,overlay] transition-discrete duration-300 ease-out backdrop:bg-transparent open:flex open:translate-x-0 starting:open:-translate-x-full motion-reduce:transition-none md:hidden"
 		>
-			<div className="flex h-14 shrink-0 items-center px-3">
+			<div className="flex h-14 shrink-0 items-center px-2.5">
 				<button
 					type="button"
 					onClick={onClose}
 					aria-label="Close navigation menu"
-					className="flex h-10 w-10 items-center justify-center text-[var(--color-text-secondary)] hover:text-black"
+					className="flex h-11 w-11 items-center justify-center text-[var(--color-text-secondary)] hover:text-black"
 				>
 					<X aria-hidden="true" className="h-6 w-6" strokeWidth={1.75} />
 				</button>
@@ -133,7 +133,7 @@ function MobileHeader({
 	onToggle: () => void;
 }) {
 	return (
-		<div className="grid h-14 grid-cols-[40px_1fr_40px] items-center px-3 md:hidden">
+		<div className="grid h-14 grid-cols-[44px_1fr_44px] items-center px-2.5 md:hidden">
 			<button
 				type="button"
 				onClick={onToggle}
@@ -141,12 +141,12 @@ function MobileHeader({
 				aria-haspopup="dialog"
 				aria-expanded={menuOpen}
 				aria-controls={menuId}
-				className="flex h-10 w-10 items-center justify-center text-[var(--color-text-secondary)] hover:text-black"
+				className="flex h-11 w-11 items-center justify-center text-[var(--color-text-secondary)] hover:text-black"
 			>
 				<Menu aria-hidden="true" className="h-6 w-6" strokeWidth={1.75} />
 			</button>
 			<MobileBrand />
-			<div aria-hidden="true" className="h-10 w-10" />
+			<div aria-hidden="true" className="h-11 w-11" />
 		</div>
 	);
 }
@@ -197,6 +197,7 @@ export default function Nav({
 		<>
 			{/* Main Header - Hidden when scrolled */}
 			<nav
+				aria-label="Main"
 				inert={isScrolled}
 				className={`relative bg-white w-full max-w-[1280px] flex flex-col transition-all duration-300 ${
 					isScrolled
@@ -291,6 +292,7 @@ export default function Nav({
 
 			{/* Compact Scrolled Header - Fixed position, always outside document flow */}
 			<nav
+				aria-label="Main"
 				inert={!isScrolled}
 				className={`bg-white w-full shadow-[0px_0px_8px_0px_rgba(0,0,0,0.25)] fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
 					isScrolled

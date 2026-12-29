@@ -50,14 +50,12 @@ export async function generateMetadata({
 			`Read "${article.title}" by ${authors} in ${siteName}.`,
 	);
 
-	const citationMeta: Record<string, string> = {
+	const citationMeta: Record<string, string | string[]> = {
 		citation_title: article.title,
+		citation_author: article.authors,
 		citation_journal_title: siteName,
 		citation_fulltext_html_url: absoluteUrl(`/papers/${article.slug}`),
 	};
-	for (const author of article.authors) {
-		citationMeta['citation_author'] = author;
-	}
 	if (article.volume) {
 		citationMeta['citation_volume'] = String(article.volume.number);
 		citationMeta['citation_date'] = String(article.volume.year);
@@ -168,14 +166,22 @@ export default async function PaperDetailPage({
 				paperTitle={article.title}
 				paperAuthor={article.authors.join(', ')}
 			/>
-			<PaperDetailClient
-				article={article}
-				volume={article.volume}
-				footnotes={footnotes}
-				tocItems={tocItems}
-				citationText={citationText}
-				citationHtml={citationHtml}
-			/>
+
+			<main
+				id="main"
+				tabIndex={-1}
+				className="flex w-full scroll-mt-24 flex-col items-center outline-none"
+			>
+				<PaperDetailClient
+					article={article}
+					volume={article.volume}
+					footnotes={footnotes}
+					tocItems={tocItems}
+					citationText={citationText}
+					citationHtml={citationHtml}
+				/>
+			</main>
+
 			<Footer />
 		</div>
 	);

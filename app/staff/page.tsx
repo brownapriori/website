@@ -57,46 +57,52 @@ export default async function StaffPage() {
 			<JsonLd data={breadcrumbJsonLd} />
 			<Nav />
 
-			<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 py-4">
-				<h1
-					className="text-[32px] font-semibold text-black"
-					style={{ fontFamily: 'var(--font-source-serif-pro)' }}
-				>
-					Masthead
-				</h1>
-			</div>
-
-			<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24">
-				<div className="h-px bg-[var(--color-tertiary)]"></div>
-			</div>
-
-			<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 py-8">
-				<div className="flex flex-col gap-2">
-					<h2
-						className="text-[20px] font-semibold text-black"
+			<main
+				id="main"
+				tabIndex={-1}
+				className="flex w-full scroll-mt-24 flex-col items-center outline-none"
+			>
+				<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 py-4">
+					<h1
+						className="text-[32px] font-semibold text-black"
 						style={{ fontFamily: 'var(--font-source-serif-pro)' }}
 					>
-						{mastheadOrdinal ? `The ${mastheadOrdinal} Editorial Board` : 'The Editorial Board'}
-					</h2>
+						Masthead
+					</h1>
+				</div>
 
-					<div className="flex flex-col gap-8 mt-6">
-						{sectionsByHierarchy.map((group, groupIndex) => (
-							<div
-								key={`hierarchy-group-${groupIndex}`}
-								className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 items-start"
-							>
-								{group.map(section => (
-									<StaffSection key={section._id} title={section.title}>
-										{section.members!.map(name => (
-											<StaffMember key={`${section._id}-${name}`} name={name} />
-										))}
-									</StaffSection>
-								))}
-							</div>
-						))}
+				<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24">
+					<div className="h-px bg-[var(--color-tertiary)]"></div>
+				</div>
+
+				<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 py-8">
+					<div className="flex flex-col gap-2">
+						<h2
+							className="text-[20px] font-semibold text-black"
+							style={{ fontFamily: 'var(--font-source-serif-pro)' }}
+						>
+							{mastheadOrdinal ? `The ${mastheadOrdinal} Editorial Board` : 'The Editorial Board'}
+						</h2>
+
+						<div className="flex flex-col gap-8 mt-6">
+							{sectionsByHierarchy.map((group, groupIndex) => (
+								<div
+									key={`hierarchy-group-${groupIndex}`}
+									className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 items-start"
+								>
+									{group.map(section => (
+										<StaffSection key={section._id} title={section.title}>
+											{section.members!.map(name => (
+												<StaffMember key={`${section._id}-${name}`} name={name} />
+											))}
+										</StaffSection>
+									))}
+								</div>
+							))}
+						</div>
 					</div>
 				</div>
-			</div>
+			</main>
 
 			<Footer />
 		</div>

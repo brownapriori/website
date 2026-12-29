@@ -46,41 +46,47 @@ export default async function Home() {
 		<div className="bg-white min-h-screen w-full flex flex-col items-center">
 			<Nav />
 
-			{ctaPosition === 'belowNav' && readVolumeCTA}
+			<main
+				id="main"
+				tabIndex={-1}
+				className="flex w-full scroll-mt-24 flex-col items-center outline-none"
+			>
+				{ctaPosition === 'belowNav' && readVolumeCTA}
 
-			<h1 className="sr-only">A Priori: Undergraduate Journal of Philosophy at Brown University</h1>
+				<h1 className="sr-only">A Priori: Undergraduate Journal of Philosophy at Brown University</h1>
 
-			<CallForSubmissions
-				active={submissionsBannerActive}
-				volumeNumber={submissionsVolumeNumber}
-			/>
+				<CallForSubmissions
+					active={submissionsBannerActive}
+					volumeNumber={submissionsVolumeNumber}
+				/>
 
-			<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 py-8">
-				{featuredArticles.length > 0 ? (
-					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-						<FeaturedArticleSection article={featuredArticles[0]} />
-						{featuredArticles.slice(1).map((article, i, arr) => {
-							const isWide = i === 2;
-							return (
-								<Fragment key={article._id}>
-									{i === 3 && (
-										<div className="hidden sm:block col-span-1 sm:col-span-2 lg:col-span-4 h-px bg-[var(--color-tertiary)]" />
-									)}
-									<div className={isWide ? 'col-span-1 sm:col-span-2' : ''}>
-										<ArticleCard
-											article={article}
-											mobileDivider={i < arr.length - 1}
-											maxChars={isWide ? 600 : 300}
-										/>
-									</div>
-								</Fragment>
-							);
-						})}
-					</div>
-				) : null}
-			</div>
+				<div className="w-full max-w-[1280px] px-4 sm:px-6 lg:px-24 py-8">
+					{featuredArticles.length > 0 ? (
+						<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+							<FeaturedArticleSection article={featuredArticles[0]} />
+							{featuredArticles.slice(1).map((article, i, arr) => {
+								const isWide = i === 2;
+								return (
+									<Fragment key={article._id}>
+										{i === 3 && (
+											<div className="hidden sm:block col-span-1 sm:col-span-2 lg:col-span-4 h-px bg-[var(--color-tertiary)]" />
+										)}
+										<div className={isWide ? 'col-span-1 sm:col-span-2' : ''}>
+											<ArticleCard
+												article={article}
+												mobileDivider={i < arr.length - 1}
+												maxChars={isWide ? 600 : 300}
+											/>
+										</div>
+									</Fragment>
+								);
+							})}
+						</div>
+					) : null}
+				</div>
 
-			{ctaPosition === 'belowFeatured' && readVolumeCTA}
+				{ctaPosition === 'belowFeatured' && readVolumeCTA}
+			</main>
 
 			<Footer />
 		</div>
@@ -126,7 +132,7 @@ function FeaturedArticleSection({ article }: { article: FeaturedArticle }) {
 					</div>
 					{article.coverImageCaption && (
 						<p
-							className="text-[10px] text-[var(--color-text-secondary)] text-right"
+							className="text-[12px] text-[var(--color-text-secondary)] text-right"
 							style={{ fontFamily: 'var(--font-poppins)' }}
 						>
 							Image via {article.coverImageCaption}

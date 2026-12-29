@@ -124,10 +124,18 @@ export default async function VolumePage({
 			<JsonLd data={volumeJsonLd} />
 			<JsonLd data={breadcrumbJsonLd} />
 			<Nav />
-			<LatestVolumeClient
-				volume={volume}
-				navigation={{previousNumber, nextNumber}}
-			/>
+
+			<main
+				id="main"
+				tabIndex={-1}
+				className="flex w-full scroll-mt-24 flex-col items-center outline-none"
+			>
+				<LatestVolumeClient
+					volume={volume}
+					navigation={{previousNumber, nextNumber}}
+				/>
+			</main>
+
 			<Footer />
 		</div>
 	);
